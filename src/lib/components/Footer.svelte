@@ -24,7 +24,7 @@
 </script>
 
 <footer
-	class="mx-auto flex w-[min(960px,calc(100%-48px))] flex-col gap-28 border-t border-line pt-16 pb-8 text-[13px] leading-6 text-faint max-[640px]:w-[calc(100%-32px)] max-[640px]:gap-16 max-[640px]:pt-12"
+	class="mx-auto mt-[120px] flex w-[min(960px,calc(100%-48px))] flex-col gap-28 border-t border-line pt-16 pb-8 text-[13px] leading-6 text-faint max-[640px]:mt-20 max-[640px]:w-[calc(100%-32px)] max-[640px]:gap-16 max-[640px]:pt-12"
 >
 	<div class="flex items-start gap-16 max-[640px]:flex-col max-[640px]:gap-10">
 		<div class="flex flex-1 flex-col items-start gap-5">

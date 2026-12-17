@@ -93,10 +93,6 @@ export interface Strings {
 	autoNote: string;
 	closePanel: string;
 
-	aboutEyebrow: string;
-	aboutTitle: string;
-	faq: Array<{ q: string; a: string }>;
-
 	footerTagline: string;
 	footerProduct: string;
 	footerConnect: string;
@@ -253,35 +249,6 @@ const pt: Strings = {
 	autoNote: 'Estes dados são registados automaticamente pela HetrixTools e não incluem notas da equipa.',
 	closePanel: 'Fechar painel',
 
-	aboutEyebrow: 'Sobre esta página',
-	aboutTitle: 'Como medimos',
-	faq: [
-		{
-			q: 'O que é monitorizado?',
-			a: 'Os websites e serviços listados nesta página, a partir de várias localizações geográficas. A frequência de verificação é definida por serviço na HetrixTools.'
-		},
-		{
-			q: 'O que significam as cores?',
-			a: 'Operacional (círculo verde) significa que o serviço está disponível em todas as localizações. Degradado (triângulo verde-claro) indica uma perturbação parcial no período. Interrupção (X vermelho) indica que o serviço esteve em baixo. Sem dados (traço cinzento) significa que ainda não há registos para o período.'
-		},
-		{
-			q: 'Como são calculados os tempos de resposta?',
-			a: 'Cada valor é a média dos tempos de resposta das localizações que monitorizam o serviço. Serviços do tipo heartbeat não têm tempo de resposta.'
-		},
-		{
-			q: 'O que conta como incidente?',
-			a: 'Cada período de indisponibilidade registado pela HetrixTools aparece em «Incidentes passados». Interrupções que começam no mesmo momento em vários serviços são agrupadas num único incidente, com a duração própria de cada serviço. Janelas de manutenção são identificadas à parte e não contam para a uptime.'
-		},
-		{
-			q: 'Posso consultar o estado programaticamente?',
-			a: 'Sim. O estado atual e o histórico recente estão disponíveis em <a href="/api/status">/api/status</a>, em JSON, e a saúde do servidor em <a href="/api/health">/api/health</a>.'
-		},
-		{
-			q: 'Quem faz esta página?',
-			a: 'Esta página é desenvolvida pela NIFEUP. A monitorização e o histórico são fornecidos pela HetrixTools através da API v3.'
-		}
-	],
-
 	footerTagline: 'Estado dos serviços da NIFEUP, atualizado automaticamente.',
 	footerProduct: 'NIFEUP',
 	footerConnect: 'Conectar',
@@ -437,35 +404,6 @@ const en: Strings = {
 	},
 	autoNote: 'This history is recorded automatically by HetrixTools and does not include team notes.',
 	closePanel: 'Close panel',
-
-	aboutEyebrow: 'About this page',
-	aboutTitle: 'How we measure',
-	faq: [
-		{
-			q: 'What is monitored?',
-			a: 'The websites and services listed on this page, from several geographic locations. The check frequency is configured per service in HetrixTools.'
-		},
-		{
-			q: 'What do the colours mean?',
-			a: 'Operational (green circle) means the service is available from every location. Degraded (light green triangle) marks partial trouble in the period. Outage (red X) means the service was down. No data (grey dash) means there are no records for the period yet.'
-		},
-		{
-			q: 'How are response times calculated?',
-			a: 'Each value is the average response time across the locations monitoring the service. Heartbeat monitors have no response time.'
-		},
-		{
-			q: 'What counts as an incident?',
-			a: 'Every downtime recorded by HetrixTools appears under “Past incidents”. Outages that begin at the same time across several services are grouped into one incident, keeping each service’s own duration. Maintenance windows are labelled separately and do not count towards uptime.'
-		},
-		{
-			q: 'Can I read the status programmatically?',
-			a: 'Yes. The current status and recent history are available at <a href="/api/status">/api/status</a> as JSON, and server health at <a href="/api/health">/api/health</a>.'
-		},
-		{
-			q: 'Who builds this page?',
-			a: 'This page is built by NIFEUP. Monitoring and history are provided by HetrixTools through its v3 API.'
-		}
-	],
 
 	footerTagline: 'Live status for NIFEUP services, updated automatically.',
 	footerProduct: 'NIFEUP',

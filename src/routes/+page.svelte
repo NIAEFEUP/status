@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
 	import { goto } from '$app/navigation';
-	import About from '#lib/components/About.svelte';
 	import Footer from '#lib/components/Footer.svelte';
 	import Header from '#lib/components/Header.svelte';
 	import Hero from '#lib/components/Hero.svelte';
@@ -263,8 +262,6 @@
 
 			<Incidents incidents={past} days={status.window.days} {now} {localeTag} {t} onopen={openIncident} />
 		{/if}
-
-		<About {t} />
 	</main>
 
 	<Footer {site} {source} {t} />
