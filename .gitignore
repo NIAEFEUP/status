@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+
+# build output
+.svelte-kit/
+build/
+.cache/
+coverage/
+
+# environment (keep the example template)
+.env
+.env.*
+!.env.example
+
+# local / OS / editor junk
+*.local
+.DS_Store
+*.log
+.idea/
+.vscode/

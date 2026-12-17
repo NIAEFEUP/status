@@ -1,0 +1,88 @@
+{
+  "site": {
+    "name": "NIFEUP",
+    "locale": "pt",
+    "historyDays": 7,
+    "refreshSeconds": 60,
+    "nav": [
+      { "label": { "pt": "Website", "en": "Website" }, "href": "https://nifeup.com/" },
+      { "label": { "pt": "Projetos", "en": "Projects" }, "href": "https://nifeup.com/projects" },
+      { "label": { "pt": "Eventos", "en": "Events" }, "href": "https://nifeup.com/events" },
+      { "label": { "pt": "Equipa", "en": "Team" }, "href": "https://nifeup.com/team" }
+    ],
+    "socials": {
+      "github": "https://github.com/NIAEFEUP",
+      "instagram": "https://www.instagram.com/ni.feup/",
+      "linkedin": "https://www.linkedin.com/company/nifeup",
+      "x": "https://twitter.com/nifeup"
+    }
+  },
+  "hetrix": {
+    "statusPageId": "",
+    "statusPageName": "",
+    "monitorIds": []
+  },
+  "groups": [
+    {
+      "id": "projetos",
+      "name": { "pt": "Projetos", "en": "Projects" },
+      "services": [
+        {
+          "id": "website",
+          "monitor": "Website do NI",
+          "name": { "pt": "Website do NI", "en": "NIFEUP Website" },
+          "description": { "pt": "Website principal da NIFEUP", "en": "NIFEUP's main website" },
+          "url": "https://nifeup.com"
+        },
+        {
+          "id": "neet",
+          "monitor": "neet",
+          "name": { "pt": "neet", "en": "neet" },
+          "description": { "pt": "Plataforma de gestão de projetos", "en": "Project management platform" },
+          "url": ""
+        },
+        {
+          "id": "tts",
+          "monitor": "TTS - Time Table Selector",
+          "name": { "pt": "TTS", "en": "TTS" },
+          "description": { "pt": "Seletor de horários", "en": "Time table selector" },
+          "url": ""
+        },
+        {
+          "id": "recrutamento",
+          "monitor": "Website de Recrutamento do NI",
+          "name": { "pt": "Recrutamento", "en": "Recruitment" },
+          "description": { "pt": "Website de recrutamento do NI", "en": "NIFEUP recruitment website" },
+          "url": ""
+        }
+      ]
+    },
+    {
+      "id": "comunidade",
+      "name": { "pt": "Comunidade", "en": "Community" },
+      "services": [
+        {
+          "id": "sinf",
+          "monitor": "Website da SINF",
+          "name": { "pt": "Website da SINF", "en": "SINF Website" },
+          "description": { "pt": "Semana de Informática", "en": "Semana de Informática" },
+          "url": ""
+        },
+        {
+          "id": "aefeup",
+          "monitor": "Website da AEFEUP",
+          "name": { "pt": "Website da AEFEUP", "en": "AEFEUP Website" },
+          "description": { "pt": "Associação de Estudantes da FEUP", "en": "FEUP Students' Association" },
+          "url": ""
+        },
+        {
+          "id": "teup",
+          "monitor": "Website da TEUP",
+          "name": { "pt": "Website da TEUP", "en": "TEUP Website" },
+          "description": { "pt": "Tuna de Engenharia da U.Porto", "en": "U.Porto Engineering Tuna" },
+          "url": ""
+        }
+      ]
+    }
+  ]
+}
