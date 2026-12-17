@@ -3,6 +3,8 @@
 	import { bucketPeriodLabel, formatBarUptime, formatMs } from '#lib/format';
 	import type { Strings } from '#lib/i18n';
 	import type { BarView, CurrentStatus, GroupView, LocationView, ServiceView, Status } from '#lib/types';
+	import { statusToneClass } from '#lib/status-classes';
+	import StatusDot from './StatusDot.svelte';
 
 	interface Props {
 		groups: GroupView[];
@@ -60,9 +62,9 @@
 			case 'degraded':
 				return 'text-muted';
 			case 'outage':
-				return 'text-[var(--tone-outage)]';
+				return 'text-outage';
 			case 'maintenance':
-				return 'text-[var(--tone-maintenance)]';
+				return 'text-maintenance';
 			default:
 				return 'text-faint';
 		}
@@ -224,11 +226,11 @@
 <svelte:window onpointerdown={handleWindowPointerDown} onkeydown={handleWindowKeydown} onresize={hideTooltip} />
 
 <section class="flex flex-col gap-12" aria-label={t.servicesAria}>
-	<div class="-mx-[var(--bleed)] flex flex-col gap-12">
+	<div class="-mx-[22px] flex flex-col gap-12 max-[640px]:mx-0">
 		{#each groups as group (group.id)}
 			<section class="flex flex-col" aria-labelledby={`group-${group.id}`}>
 				<div
-					class="group-head-bg grid h-8 grid-cols-[minmax(0,232px)_minmax(0,1fr)_128px] items-center gap-x-8 rounded-md px-[var(--text-column)] text-[13px] leading-5 font-[530] text-faint max-[860px]:grid-cols-[minmax(0,1fr)_auto] max-[860px]:gap-x-4"
+					class="grid h-8 grid-cols-[minmax(0,232px)_minmax(0,1fr)_128px] items-center gap-x-8 rounded-md bg-[image:linear-gradient(90deg,color-mix(in_srgb,var(--color-wine-soft)_36%,var(--color-layer)),var(--color-bg))] px-[22px] text-[13px] leading-5 font-[530] text-faint max-[860px]:grid-cols-[minmax(0,1fr)_auto] max-[860px]:gap-x-4"
 				>
 					<h2
 						id={`group-${group.id}`}
@@ -256,7 +258,7 @@
 						{@const display = effectiveStatus(service)}
 						{@const locationsId = `locations-${service.id}`}
 						<li
-							class="grid min-h-16 grid-cols-[minmax(0,232px)_minmax(0,1fr)_128px] items-center gap-x-8 px-[var(--text-column)] py-3 [&:not(:first-child)]:shadow-[0_-0.5px_0_var(--line-muted)] max-[860px]:grid-cols-[minmax(0,1fr)_auto] max-[860px]:gap-x-4 max-[860px]:gap-y-3 max-[860px]:py-4"
+							class="grid min-h-16 grid-cols-[minmax(0,232px)_minmax(0,1fr)_128px] items-center gap-x-8 px-[22px] py-3 [&:not(:first-child)]:shadow-[0_-0.5px_0_var(--color-line-muted)] max-[860px]:grid-cols-[minmax(0,1fr)_auto] max-[860px]:gap-x-4 max-[860px]:gap-y-3 max-[860px]:py-4"
 							data-service-row={service.id}
 						>
 							<div class="flex min-w-0 flex-col text-[13px] leading-5 max-[860px]:col-start-1 max-[860px]:row-start-1">
@@ -264,7 +266,7 @@
 									{#if service.locations.length > 0}
 										<button
 											type="button"
-											class="inline-flex min-w-0 cursor-pointer items-center gap-1.5 p-0 text-left text-[13px] leading-5 font-[530] text-text transition-colors hover:text-white"
+											class="inline-flex min-w-0 cursor-pointer items-center gap-1.5 rounded-sm p-0 text-left text-[13px] leading-5 font-[530] text-text transition-colors hover:text-[#8c1d26] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus motion-reduce:transition-none"
 											aria-expanded={open}
 											aria-controls={locationsId}
 											aria-label={t.expandAria(service.name, open)}
@@ -272,7 +274,7 @@
 										>
 											<span class="truncate">{service.name}</span>
 											<svg
-												class={`caret size-3 shrink-0 transition-transform duration-200 ${open ? 'rotate-180 stroke-text' : 'stroke-faint'}`}
+												class={`caret size-3 shrink-0 transition-transform duration-200 motion-reduce:transition-none ${open ? 'rotate-180 stroke-text' : 'stroke-faint'}`}
 												viewBox="0 0 12 12"
 												fill="none"
 												stroke-width="1.5"
@@ -289,7 +291,7 @@
 
 									{#if service.url}
 										<a
-											class="inline-flex shrink-0 text-faint transition-colors hover:text-text"
+											class="inline-flex shrink-0 rounded-sm text-faint transition-colors hover:text-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus motion-reduce:transition-none"
 											href={service.url}
 											target="_blank"
 											rel="noreferrer"
@@ -315,7 +317,7 @@
 							</div>
 
 							<div
-								class="strip flex h-7 gap-0.5 max-[860px]:col-span-2 max-[860px]:col-start-1 max-[860px]:row-start-2"
+								class="group/strip flex h-7 gap-0.5 max-[860px]:col-span-2 max-[860px]:col-start-1 max-[860px]:row-start-2"
 								role="group"
 								aria-label={t.stripAria(service.name, days)}
 								onpointerleave={handleStripLeave}
@@ -324,7 +326,7 @@
 									{@const key = `${service.id}:${bar.start}`}
 									<button
 										type="button"
-										class={`bar ${index < service.bars.length - mobileBuckets ? 'bar-old' : ''}`}
+										class={`h-full min-w-0 flex-1 basis-0 rounded-none border-0 p-0 [transition:background-color_480ms_ease_calc(var(--index,0)*4ms),opacity_140ms_ease] motion-reduce:transition-none ${bar.status === 'unknown' ? 'bg-[rgb(28_22_22_/_0.14)]' : 'bg-[var(--tone)]'} ${bar.incidentId ? 'cursor-pointer' : 'cursor-default'} ${index < service.bars.length - mobileBuckets ? 'max-[640px]:hidden' : ''} ${statusToneClass[bar.status]} group-hover/strip:opacity-20 hover:opacity-100! data-[active=true]:opacity-100! focus-visible:opacity-100! focus-visible:outline-[1.5px] focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-text`}
 										style={`--index:${index}`}
 										tabindex={index === service.bars.length - 1 ? 0 : -1}
 										data-key={key}
@@ -347,7 +349,7 @@
 									class="inline-flex items-center gap-2 text-[13px] leading-5 font-[530] whitespace-nowrap {statusTextClass(display)}"
 									data-status={display}
 								>
-									<span class="status-dot" aria-hidden="true"></span>
+									<StatusDot status={display} />
 									<span>{t.status[display]}</span>
 								</span>
 								{#if !stale && service.responseMs !== null}
@@ -361,12 +363,12 @@
 						{#if service.locations.length > 0}
 							<li
 								id={locationsId}
-								class={`grid overflow-hidden transition-[grid-template-rows] duration-300 ease-out ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+								class={`grid overflow-hidden transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
 								aria-hidden={!open}
 								inert={!open}
 							>
 								<ul
-									class="relative min-h-0 overflow-hidden px-[var(--text-column)] before:absolute before:top-0 before:bottom-3 before:left-0 before:w-px before:bg-[var(--line-muted)] before:content-[''] max-[640px]:pr-2"
+									class="relative min-h-0 overflow-hidden px-[22px] pr-2 before:absolute before:top-0 before:bottom-3 before:left-0 before:w-px before:bg-line-muted before:content-[''] max-[640px]:pr-2"
 									aria-label={t.locationsOf(service.name)}
 								>
 									{#each service.locations as location (location.id)}
@@ -380,17 +382,17 @@
 												{location.label}
 											</span>
 											<span
-												class="h-px bg-[linear-gradient(90deg,var(--line-muted),transparent)] max-[860px]:hidden"
+												class="h-px bg-[linear-gradient(90deg,var(--color-line-muted),transparent)] max-[860px]:hidden"
 												aria-hidden="true"
 											></span>
 											<span
 												class="flex min-w-0 flex-col items-start max-[860px]:col-start-2 max-[860px]:row-start-1"
 											>
 												<span
-													class={`inline-flex items-center gap-2 text-[12px] leading-4 font-[530] whitespace-nowrap ${locStatus === 'outage' ? 'text-[var(--tone-outage)]' : 'text-faint'}`}
+													class={`inline-flex items-center gap-2 text-[12px] leading-4 font-[530] whitespace-nowrap ${locStatus === 'outage' ? 'text-outage' : 'text-faint'}`}
 													data-status={locStatus}
 												>
-													<span class="status-dot" aria-hidden="true"></span>
+													<StatusDot status={locStatus} />
 													<span>{t.status[locStatus]}</span>
 												</span>
 												{#if !stale && location.responseMs !== null}
@@ -411,12 +413,12 @@
 	</div>
 
 	<ul
-		class="flex justify-start gap-5 px-[var(--inset)] text-[13px] leading-5 text-faint max-[640px]:grid max-[640px]:w-fit max-[640px]:grid-cols-2 max-[640px]:gap-x-8 max-[640px]:gap-y-2"
+		class="flex justify-start gap-5 px-0 text-[13px] leading-5 text-faint max-[640px]:grid max-[640px]:w-fit max-[640px]:grid-cols-2 max-[640px]:gap-x-8 max-[640px]:gap-y-2 max-[640px]:px-[22px]"
 		aria-label={t.legendAria}
 	>
 		{#each legendOrder as status (status)}
 			<li class="flex items-center gap-1.5">
-				<span class="status-dot" data-status={status} aria-hidden="true"></span>
+				<StatusDot status={status} />
 				<span>{t.legend[status]}</span>
 			</li>
 		{/each}
@@ -425,13 +427,13 @@
 
 {#if tooltip}
 	<div
-		class={`tooltip pointer-events-none absolute z-30 flex w-max max-w-[260px] -translate-x-1/2 flex-col gap-1 rounded-md bg-layer px-2.5 py-2 text-xs leading-4 text-muted shadow-[var(--floating)] select-none ${tooltip.placement === 'top' ? 'tooltip-top -translate-y-full' : 'tooltip-bottom'}`}
+		class={`pointer-events-none absolute z-30 flex w-max max-w-[260px] -translate-x-1/2 animate-pop flex-col gap-1 rounded-md bg-layer px-2.5 py-2 text-xs leading-4 text-muted shadow-[0_8px_16px_rgb(40_18_18_/_0.12),0_3px_6px_rgb(40_18_18_/_0.08),0_0_0_0.5px_rgb(66_34_34_/_0.14)] select-none motion-reduce:animate-none ${tooltip.placement === 'top' ? 'origin-bottom -translate-y-full' : 'origin-top'}`}
 		style={`left:${tooltip.x}px; top:${tooltip.y}px;`}
 		role="tooltip"
 	>
 		<strong class="text-[13px] leading-5 font-[530] text-text">{tooltip.title}</strong>
 		<span class="flex items-center gap-1.5 text-muted" data-status={tooltip.status}>
-			<span class="status-dot tooltip-dot" data-status={tooltip.status} aria-hidden="true"></span>
+			<StatusDot status={tooltip.status} small />
 			<span>{tooltip.ongoing ? `${t.status[tooltip.status]} · ${t.tooltipOngoing}` : t.status[tooltip.status]}</span>
 		</span>
 		{#if tooltip.uptimeText}

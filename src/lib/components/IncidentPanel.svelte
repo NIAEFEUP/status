@@ -1,7 +1,9 @@
 <script lang="ts">
 	import { dayLong, formatDuration, hhmm, sameUtcDay } from '#lib/format';
 	import { incidentTitleKey, type Strings } from '#lib/i18n';
+	import { statusToneClass } from '#lib/status-classes';
 	import type { IncidentKind, IncidentView } from '#lib/types';
+	import StatusDot from './StatusDot.svelte';
 
 	interface Props {
 		incident: IncidentView | null;
@@ -32,8 +34,15 @@
 		}
 	});
 
+	$effect(() => {
+		document.documentElement.classList.toggle('overflow-hidden', Boolean(incident));
+		return () => document.documentElement.classList.remove('overflow-hidden');
+	});
+
 	const titleKey = $derived(incident ? incidentTitleKey(incident) : 'outage');
-	const tone = $derived(incident?.kind === 'maintenance' ? 'maintenance' : 'outage');
+	const tone = $derived<'outage' | 'maintenance'>(
+		incident?.kind === 'maintenance' ? 'maintenance' : 'outage'
+	);
 	const timeLabel = $derived.by(() => {
 		if (!incident) return '';
 		const end = incident.resolvedAt ?? now;
@@ -79,25 +88,38 @@
 
 <dialog
 	bind:this={dialogEl}
-	class="panel fixed inset-y-2 right-2 left-auto m-0 h-[calc(100dvh-16px)] max-h-none w-[min(520px,calc(100vw-16px))] max-w-none overflow-y-auto overscroll-contain rounded-md border-0 p-0 text-muted"
+	class="fixed inset-y-2 right-2 left-auto m-0 h-[calc(100dvh-16px)] max-h-none w-[min(520px,calc(100vw-16px))] max-w-none overflow-y-auto overscroll-contain rounded-md border-0 bg-raised bg-[image:linear-gradient(rgb(255_255_255_/_0.55),transparent_280px)] p-0 text-muted shadow-[0_0_0_0.5px_var(--color-line),0_8px_16px_rgb(40_18_18_/_0.09),0_16px_48px_rgb(40_18_18_/_0.16)] backdrop:bg-[rgb(30_16_16_/_0.32)] [&[open]]:animate-slide [&[open]::backdrop]:animate-fade motion-reduce:[&[open]]:animate-none motion-reduce:[&[open]::backdrop]:animate-none"
 	aria-labelledby="panel-title"
 	onclose={handleClose}
 	onclick={handleDialogClick}
 >
 	{#if incident}
-		<div class="flex min-h-full flex-col gap-3.5 px-8 pt-5 pb-14 max-[640px]:px-5 max-[640px]:pt-4 max-[640px]:pb-10">
+		<div
+			class="flex min-h-full flex-col gap-3.5 px-8 pt-5 pb-14 max-[640px]:px-5 max-[640px]:pt-4 max-[640px]:pb-10"
+		>
 			<div class="mb-3 flex items-center justify-between gap-4">
-				<span class="flex items-center gap-2 text-[13px] leading-5 font-[530] text-[var(--tone)]" data-status={tone}>
-					<span class="status-dot" aria-hidden="true"></span>
+				<span
+					class="flex items-center gap-2 text-[13px] leading-5 font-[530] data-[status=outage]:text-outage data-[status=maintenance]:text-maintenance"
+					data-status={tone}
+				>
+					<StatusDot status={tone} />
 					<span>{t.incidentKicker[incident.kind]}</span>
 				</span>
 				<button
 					type="button"
-					class="-mr-2 grid size-8 cursor-pointer place-items-center rounded-md text-muted transition-colors hover:bg-white/[0.06] hover:text-text"
+					class="-mr-2 grid size-8 cursor-pointer place-items-center rounded-md text-muted transition-colors hover:bg-[var(--color-hover)] hover:text-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus motion-reduce:transition-none"
 					aria-label={t.closePanel}
 					onclick={() => dialogEl?.close()}
 				>
-					<svg class="size-3.5" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" aria-hidden="true">
+					<svg
+						class="size-3.5"
+						viewBox="0 0 14 14"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="1.25"
+						stroke-linecap="round"
+						aria-hidden="true"
+					>
 						<path d="M2 2l10 10M12 2 2 12" />
 					</svg>
 				</button>
@@ -118,7 +140,7 @@
 			<ul class="flex flex-wrap gap-1.5">
 				{#each incident.affected as item (item.id)}
 					<li
-						class="flex h-5 items-center gap-1.5 rounded-sm bg-white/[0.06] px-1.5 font-mono text-xs leading-4 font-normal text-text shadow-[inset_0_0_0_0.5px_var(--line)]"
+						class="flex h-5 items-center gap-1.5 rounded-sm bg-hover px-1.5 font-mono text-xs leading-4 font-normal text-text shadow-[inset_0_0_0_0.5px_var(--color-line)]"
 					>
 						<span>{item.name}</span>
 						{#if incident.affected.length > 1}
@@ -134,17 +156,24 @@
 			<ol class="mt-1.5 flex flex-col">
 				{#each timeline as entry (entry.kind + entry.at)}
 					<li
-						class="timeline-entry"
+						class="relative pb-[26px] pl-[26px] before:absolute before:top-4 before:bottom-[-2px] before:left-[3.5px] before:w-px before:bg-line before:content-[''] after:absolute after:top-1.5 after:left-0 after:size-2 after:rounded-full after:bg-operational after:shadow-[0_0_0_3px_var(--color-raised)] after:content-[''] last:pb-0 last:before:hidden data-[kind=detected]:after:rounded-none data-[kind=detected]:after:bg-[var(--tone)] data-[kind=detected]:after:[clip-path:var(--shape)] {entry.kind ===
+						'detected'
+							? statusToneClass[tone]
+							: ''}"
 						data-kind={entry.kind}
 						data-status={entry.kind === 'detected' ? tone : undefined}
 					>
 						<div class="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[13px] leading-5">
-							<strong class="font-[530] text-text">{entry.kind === 'detected' ? t.detected : t.resolved}</strong>
+							<strong class="font-[530] text-text"
+								>{entry.kind === 'detected' ? t.detected : t.resolved}</strong
+							>
 							<time class="text-faint tabular-nums" datetime={new Date(entry.at).toISOString()}>
 								{dayLong(entry.at, localeTag)} · {hhmm(entry.at)} UTC
 							</time>
 						</div>
-						<p class="mt-1 text-[13px] leading-5 text-faint text-pretty">{entryBody(entry, incident.kind)}</p>
+						<p class="mt-1 text-[13px] leading-5 text-faint text-pretty">
+							{entryBody(entry, incident.kind)}
+						</p>
 					</li>
 				{/each}
 			</ol>

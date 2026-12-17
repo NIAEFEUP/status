@@ -6,28 +6,33 @@
 	let { site, t }: { site: SiteInfo; t: Strings } = $props();
 </script>
 
-<header class="nav">
-	<div class="grid h-full grid-cols-[1fr_auto_1fr] items-center px-5 min-[961px]:px-8">
+<header
+	class="fixed inset-x-0 top-0 z-20 h-[75px] border-b border-line bg-bg font-mono text-[15px] leading-5 font-normal whitespace-nowrap text-faint uppercase max-[60rem]:h-14 max-[60rem]:border-b-0 max-[60rem]:shadow-[inset_0_-1px_0_var(--color-line)]"
+>
+	<div class="flex h-full items-center justify-between gap-4 px-5 min-[961px]:px-8">
 		<div class="flex items-center gap-3 justify-self-start">
-			<a href={site.url} aria-label={site.name} class="inline-flex">
-				<BrandMark class="block h-[26px] w-[25px] text-text transition-colors hover:text-[#f3c7c7]" />
+			<a
+				href={site.url}
+				aria-label={site.name}
+				class="inline-flex rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+			>
+				<BrandMark
+					class="block h-[26px] w-[25px] text-text transition-colors hover:text-[#8c1d26] motion-reduce:transition-none"
+				/>
 			</a>
-			<a href="/" class="flex items-center gap-2 hover:[&_span:last-child]:text-text">
+			<a
+				href="/"
+				class="flex items-center gap-2 rounded-sm hover:[&_span:last-child]:text-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
+			>
 				<span class="text-text">{site.name}</span>
 				<span class="text-faint/50" aria-hidden="true">/</span>
-				<span class="text-faint transition-colors">{t.statusWord}</span>
+				<span class="text-faint transition-colors motion-reduce:transition-none">{t.statusWord}</span>
 			</a>
 		</div>
 
-		<nav class="col-start-2 hidden items-center gap-1 md:flex" aria-label={t.navAria}>
-			{#each site.nav as item (item.href)}
-				<a class="flex h-8 items-center px-2.5 transition-colors hover:text-text" href={item.href}>{item.label}</a>
-			{/each}
-		</nav>
-
 		{#if site.socials.github}
 			<a
-				class="col-start-3 row-start-1 grid size-10 place-items-center justify-self-end rounded-full text-text transition-colors hover:bg-white/[0.06]"
+				class="grid size-10 place-items-center rounded-full text-text transition-colors hover:bg-[var(--color-hover)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus motion-reduce:transition-none"
 				href={site.socials.github}
 				target="_blank"
 				rel="noreferrer"

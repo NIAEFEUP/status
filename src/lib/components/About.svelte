@@ -21,28 +21,37 @@
 	</div>
 
 	<div
-		class="faq col-start-2 row-start-2 flex flex-col gap-1 self-baseline max-[860px]:col-start-1 max-[860px]:row-start-3 max-[860px]:mt-4"
+		class="col-start-2 row-start-2 flex flex-col gap-1 self-baseline max-[860px]:col-start-1 max-[860px]:row-start-3 max-[860px]:mt-4"
 	>
 		{#each t.faq as item (item.q)}
-			<details>
+			<details
+				class="rounded-md shadow-[0_0_0_0.5px_transparent] transition-[background-color,box-shadow] duration-[140ms] ease-[ease] open:bg-layer open:bg-[image:linear-gradient(rgb(255_255_255_/_0.65),transparent)] open:shadow-[0_0_0_0.5px_var(--color-line-muted)] motion-reduce:transition-none"
+			>
 				<summary
-					class="flex cursor-pointer list-none items-start gap-4 rounded-md p-4 text-[15px] leading-6 font-[530] text-text"
+					class="flex cursor-pointer list-none items-start gap-4 rounded-md p-4 text-[15px] leading-6 font-[530] text-text hover:bg-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus [[open]_&]:hover:bg-transparent [&::-webkit-details-marker]:hidden"
 				>
 					<span class="flex-1">{item.q}</span>
 					<svg
 						class="mt-1 size-4 shrink-0"
 						viewBox="0 0 16 16"
 						fill="none"
-						stroke="var(--emphasis)"
+						stroke="var(--color-emphasis)"
 						stroke-width="1.5"
 						stroke-linejoin="round"
 						aria-hidden="true"
 					>
 						<path d="M2 8h12" />
-						<path class="plus-vertical" d="M8 2v12" />
+						<path
+							class="origin-center [transform-box:fill-box] transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [[open]_&]:scale-y-0 motion-reduce:transition-none"
+							d="M8 2v12"
+						/>
 					</svg>
 				</summary>
-				<p class="faq-answer -mt-1 px-4 pr-10 pb-4 text-pretty">{@html item.a}</p>
+				<p
+					class="-mt-1 px-4 pr-10 pb-4 text-pretty [&_a]:text-text [&_a]:underline [&_a]:decoration-line-strong [&_a]:underline-offset-[3px]"
+				>
+					{@html item.a}
+				</p>
 			</details>
 		{/each}
 	</div>

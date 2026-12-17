@@ -1,17 +1,20 @@
 <!doctype html>
-<html lang="pt">
+<html lang="pt" class="scheme-light bg-bg">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
-		<meta name="color-scheme" content="dark" />
-		<meta name="theme-color" content="#0d0b0b" />
+		<meta name="color-scheme" content="light" />
+		<meta name="theme-color" content="#faf8f7" />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
 		<link rel="preload" href="/assets/fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
 		%sveltekit.head%
 	</head>
-	<body data-sveltekit-preload-data="hover">
+	<body
+		class="min-h-dvh bg-bg bg-[image:radial-gradient(85%_440px_at_50%_-190px,rgb(140_29_38_/_0.1),transparent_72%)] bg-no-repeat font-sans text-[15px] leading-6 font-[430] tracking-normal text-muted antialiased [text-rendering:optimizeLegibility] selection:bg-[#f0cdd0] selection:text-text"
+		data-sveltekit-preload-data="hover"
+	>
 		<div class="contents">%sveltekit.body%</div>
 	</body>
 </html>

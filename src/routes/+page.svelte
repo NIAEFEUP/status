@@ -224,13 +224,17 @@
 
 <div class="relative min-h-dvh" data-phase={phase} data-status={effectiveStatus}>
 	<a
-		class="fixed top-[-80px] left-4 z-40 rounded-md bg-layer px-4 py-2 text-text focus:top-4"
+		class="fixed top-[-80px] left-4 z-40 rounded-md bg-layer px-4 py-2 text-text focus:top-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
 		href="#main">{t.skip}</a
 	>
 
 	<Header {site} {t} />
 
-	<main id="main" tabindex="-1" class="mx-auto w-[var(--page)]">
+	<main
+		id="main"
+		tabindex="-1"
+		class="mx-auto w-[min(960px,calc(100%-48px))] max-[640px]:w-[calc(100%-32px)] focus:outline-none"
+	>
 		<Hero
 			tone={effectiveStatus}
 			{phase}
@@ -269,7 +273,9 @@
 </div>
 
 <noscript>
-	<p class="mx-auto mt-8 mb-12 w-[var(--page)] text-[13px] leading-5 text-muted">
+	<p
+		class="mx-auto mt-8 mb-12 w-[min(960px,calc(100%-48px))] text-[13px] leading-5 text-muted max-[640px]:w-[calc(100%-32px)]"
+	>
 		{t.noscript}
 		<a class="text-text underline underline-offset-[3px]" href="/api/status">{t.noscriptLink}</a>
 	</p>
