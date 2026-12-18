@@ -27,7 +27,7 @@
 
 {#if announcement || ongoing.length > 0}
 	<section
-		class="-mx-[22px] -mt-10 mb-[72px] flex flex-col gap-3 max-[640px]:mx-0 max-[640px]:-mt-6 max-[640px]:mb-14"
+		class="-mt-10 mb-[72px] flex flex-col gap-3 max-[640px]:-mt-6 max-[640px]:mb-14"
 		aria-label={t.noticesAria}
 	>
 		{#if announcement}
@@ -43,7 +43,7 @@
 					{t.noticeKicker[announcement.type]}
 				</p>
 				{#if announcement.title}
-					<h2 class="font-mono text-[20px] leading-7 font-normal text-text text-balance">
+					<h2 class="text-[20px] leading-7 font-[560] tracking-[-0.012em] text-text text-balance">
 						{announcement.title}
 					</h2>
 				{/if}
@@ -73,7 +73,7 @@
 						>{t.ongoingSince(hhmm(incident.startedAt))}</time
 					>
 				</div>
-				<h2 class="font-mono text-[20px] leading-7 font-normal text-text text-balance">
+				<h2 class="text-[20px] leading-7 font-[560] tracking-[-0.012em] text-text text-balance">
 					{t.incidentTitle[titleKey]}
 				</h2>
 				<p class="max-w-[680px] text-pretty">

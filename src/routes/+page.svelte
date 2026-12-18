@@ -8,7 +8,6 @@
 	import Incidents from '#lib/components/Incidents.svelte';
 	import Notices from '#lib/components/Notices.svelte';
 	import Services from '#lib/components/Services.svelte';
-	import { relativeUpdated } from '#lib/format';
 	import { getStrings } from '#lib/i18n';
 	import type { SiteInfo, Status, StatusResponse } from '#lib/types';
 	import type { PageData } from './$types';
@@ -72,15 +71,6 @@
 			return { headline: t.headline.degraded, summary: t.summary.degraded(counts) };
 		}
 		return { headline: t.headline.partial, summary: t.summary.partial(counts) };
-	});
-
-	const updatedText = $derived.by(() => {
-		if (!status) return offline ? t.offline : t.loadingUpdated;
-		const relative = relativeUpdated(now, status.generatedAt, t);
-		if (stale) return t.staleMeta(relative);
-		if (offline) return `${t.offline} · ${relative}`;
-		if (status.incidents.some((incident) => incident.ongoing)) return t.ongoingMeta;
-		return relative;
 	});
 
 	const pageTitle = $derived.by(() => {
@@ -234,15 +224,7 @@
 		tabindex="-1"
 		class="mx-auto w-[min(960px,calc(100%-48px))] max-[640px]:w-[calc(100%-32px)] focus:outline-none"
 	>
-		<Hero
-			tone={effectiveStatus}
-			{phase}
-			headline={copy.headline}
-			summary={copy.summary}
-			metaText={updatedText}
-			{source}
-			{t}
-		/>
+		<Hero {phase} headline={copy.headline} summary={copy.summary} />
 
 		{#if status}
 			<Notices announcement={status.announcement} {ongoing} {localeTag} {t} onopen={openIncident} />

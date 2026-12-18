@@ -43,6 +43,20 @@
 	const tone = $derived<'outage' | 'maintenance'>(
 		incident?.kind === 'maintenance' ? 'maintenance' : 'outage'
 	);
+	const affectedRows = $derived.by(() => {
+		if (!incident) return [];
+		const longest = Math.max(...incident.affected.map((item) => item.durationMs), 1);
+		return [...incident.affected]
+			.sort(
+				(left, right) =>
+					Number(right.ongoing) - Number(left.ongoing) || right.durationMs - left.durationMs
+			)
+			.map((item) => ({
+				...item,
+				barWidth: Math.max(2, (item.durationMs / longest) * 100)
+			}));
+	});
+	const showBars = $derived(affectedRows.length > 1);
 	const timeLabel = $derived.by(() => {
 		if (!incident) return '';
 		const end = incident.resolvedAt ?? now;
@@ -127,28 +141,61 @@
 
 			<h2
 				id="panel-title"
-				class="font-mono text-[26px] leading-8 font-normal text-text text-balance max-[640px]:text-[23px] max-[640px]:leading-[30px]"
+				class="text-[26px] leading-8 font-[560] tracking-[-0.018em] text-text text-balance max-[640px]:text-[23px] max-[640px]:leading-[30px]"
 			>
 				{t.incidentTitle[titleKey]}
 			</h2>
 			<p class="text-pretty">{t.incidentDescription(incident.kind, incident.affected.length)}</p>
 			<p class="text-[13px] leading-5 text-faint tabular-nums">{timeLabel}</p>
 
-			<p class="mt-[18px] border-t-[0.5px] border-line pt-[26px] text-[13px] leading-5 font-[530] text-text">
-				{t.affectedServices}
-			</p>
-			<ul class="flex flex-wrap gap-1.5">
-				{#each incident.affected as item (item.id)}
-					<li
-						class="flex h-5 items-center gap-1.5 rounded-sm bg-hover px-1.5 font-mono text-xs leading-4 font-normal text-text shadow-[inset_0_0_0_0.5px_var(--color-line)]"
-					>
-						<span>{item.name}</span>
-						{#if incident.affected.length > 1}
-							<span class="text-faint">{formatDuration(item.durationMs)}</span>
-						{/if}
-					</li>
-				{/each}
-			</ul>
+			<div class="mt-[18px] flex items-baseline justify-between gap-4 border-t-[0.5px] border-line pt-[26px]">
+				<h3 class="text-[13px] leading-5 font-[530] text-text">{t.affectedServices}</h3>
+				<span class="text-[12px] leading-5 text-faint tabular-nums">
+					{t.affectedCount(affectedRows.length)}
+				</span>
+			</div>
+			{#if affectedRows.length > 0}
+				<ul
+					class="mt-2 flex flex-col shadow-[0_0.5px_0_var(--color-line-muted)]"
+					style={`--tone:var(--color-${tone})`}
+				>
+					{#each affectedRows as item (item.id)}
+						<li
+							class={`grid min-h-8 items-center gap-x-3 py-1.5 shadow-[0_-0.5px_0_var(--color-line-muted)] ${showBars ? 'grid-cols-[minmax(0,1fr)_48px_76px] min-[640px]:grid-cols-[minmax(0,1fr)_88px_76px]' : 'grid-cols-[minmax(0,1fr)_auto]'}`}
+						>
+							<div class="flex min-w-0 flex-col">
+								<span class="truncate text-[13px] leading-5 font-[530] text-text" title={item.name}>
+									{item.name}
+								</span>
+								{#if item.ongoing}
+									<span
+										class="inline-flex items-center gap-1.5 text-[11px] leading-4 font-[530] text-[var(--tone)]"
+									>
+										<StatusDot status={tone} small />
+										<span>{t.affectedOngoing}</span>
+									</span>
+								{/if}
+							</div>
+							{#if showBars}
+								<span
+									class="block h-1 overflow-hidden rounded-full bg-[var(--color-line-muted)]"
+									aria-hidden="true"
+								>
+									<span
+										class="block h-full rounded-full bg-[color-mix(in_srgb,var(--tone)_62%,var(--color-bg))]"
+										style={`width:${item.barWidth}%`}
+									></span>
+								</span>
+							{/if}
+							<span
+								class="text-right font-mono text-xs leading-4 whitespace-nowrap text-faint tabular-nums"
+							>
+								{formatDuration(item.durationMs)}
+							</span>
+						</li>
+					{/each}
+				</ul>
+			{/if}
 
 			<p class="mt-[18px] border-t-[0.5px] border-line pt-[26px] text-[13px] leading-5 font-[530] text-text">
 				{t.timeline}

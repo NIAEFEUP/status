@@ -85,6 +85,8 @@ export interface Strings {
 	incidentKicker: Record<IncidentKind, string>;
 	incidentDescription: (kind: IncidentKind, count: number) => string;
 	affectedServices: string;
+	affectedCount: (count: number) => string;
+	affectedOngoing: string;
 	timeline: string;
 	detected: string;
 	resolved: string;
@@ -94,7 +96,6 @@ export interface Strings {
 	closePanel: string;
 
 	footerTagline: string;
-	footerProduct: string;
 	footerConnect: string;
 	footerStatus: string;
 	apiLink: string;
@@ -226,6 +227,8 @@ const pt: Strings = {
 			: `A HetrixTools registou interrupções em ${count} serviços que começaram no mesmo momento.`;
 	},
 	affectedServices: 'Serviços afetados',
+	affectedCount: (count) => `${count} ${count === 1 ? 'serviço' : 'serviços'}`,
+	affectedOngoing: 'Em curso',
 	timeline: 'Cronologia',
 	detected: 'Deteção',
 	resolved: 'Resolvido',
@@ -250,7 +253,6 @@ const pt: Strings = {
 	closePanel: 'Fechar painel',
 
 	footerTagline: 'Estado dos serviços da NIFEUP, atualizado automaticamente.',
-	footerProduct: 'NIFEUP',
 	footerConnect: 'Conectar',
 	footerStatus: 'Estado',
 	apiLink: 'API de estado',
@@ -388,6 +390,8 @@ const en: Strings = {
 			: `HetrixTools recorded outages for ${count} services that began at the same time.`;
 	},
 	affectedServices: 'Affected services',
+	affectedCount: (count) => `${count} ${count === 1 ? 'service' : 'services'}`,
+	affectedOngoing: 'Ongoing',
 	timeline: 'Timeline',
 	detected: 'Detected',
 	resolved: 'Resolved',
@@ -406,7 +410,6 @@ const en: Strings = {
 	closePanel: 'Close panel',
 
 	footerTagline: 'Live status for NIFEUP services, updated automatically.',
-	footerProduct: 'NIFEUP',
 	footerConnect: 'Connect',
 	footerStatus: 'Status',
 	apiLink: 'Status API',

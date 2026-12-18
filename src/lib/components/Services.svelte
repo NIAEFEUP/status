@@ -226,7 +226,7 @@
 <svelte:window onpointerdown={handleWindowPointerDown} onkeydown={handleWindowKeydown} onresize={hideTooltip} />
 
 <section class="flex flex-col gap-12" aria-label={t.servicesAria}>
-	<div class="-mx-[22px] flex flex-col gap-12 max-[640px]:mx-0">
+	<div class="flex flex-col gap-12">
 		{#each groups as group (group.id)}
 			<section class="flex flex-col" aria-labelledby={`group-${group.id}`}>
 				<div

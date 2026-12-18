@@ -24,7 +24,7 @@
 	<div class="mb-6 flex items-baseline justify-between gap-4">
 		<h2
 			id="incidents-title"
-			class="font-mono text-[32px] leading-10 font-normal text-text text-balance max-[640px]:text-[26px] max-[640px]:leading-8"
+			class="text-[32px] leading-10 font-[560] tracking-[-0.02em] text-text text-balance max-[640px]:text-[26px] max-[640px]:leading-8"
 		>
 			{t.incidentsTitle}
 		</h2>
