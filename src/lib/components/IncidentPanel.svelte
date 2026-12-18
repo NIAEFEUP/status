@@ -127,7 +127,7 @@
 
 			<h2
 				id="panel-title"
-				class="font-mono text-[26px] leading-8 font-normal text-text text-balance max-[640px]:text-[23px] max-[640px]:leading-[30px]"
+				class="text-[26px] leading-8 font-[560] tracking-[-0.018em] text-text text-balance max-[640px]:text-[23px] max-[640px]:leading-[30px]"
 			>
 				{t.incidentTitle[titleKey]}
 			</h2>

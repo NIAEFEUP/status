@@ -60,7 +60,7 @@
 	>
 		<h1
 			id="headline"
-			class="font-mono text-[32px] leading-10 font-normal text-text text-balance max-[640px]:text-[26px] max-[640px]:leading-8 {phase ===
+			class="text-[32px] leading-10 font-[560] tracking-[-0.02em] text-text text-balance max-[640px]:text-[26px] max-[640px]:leading-8 {phase ===
 			'loading'
 				? `max-w-[520px] ${skeleton}`
 				: ''}"
