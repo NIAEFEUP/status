@@ -85,6 +85,8 @@ export interface Strings {
 	incidentKicker: Record<IncidentKind, string>;
 	incidentDescription: (kind: IncidentKind, count: number) => string;
 	affectedServices: string;
+	affectedCount: (count: number) => string;
+	affectedOngoing: string;
 	timeline: string;
 	detected: string;
 	resolved: string;
@@ -225,6 +227,8 @@ const pt: Strings = {
 			: `A HetrixTools registou interrupções em ${count} serviços que começaram no mesmo momento.`;
 	},
 	affectedServices: 'Serviços afetados',
+	affectedCount: (count) => `${count} ${count === 1 ? 'serviço' : 'serviços'}`,
+	affectedOngoing: 'Em curso',
 	timeline: 'Cronologia',
 	detected: 'Deteção',
 	resolved: 'Resolvido',
@@ -386,6 +390,8 @@ const en: Strings = {
 			: `HetrixTools recorded outages for ${count} services that began at the same time.`;
 	},
 	affectedServices: 'Affected services',
+	affectedCount: (count) => `${count} ${count === 1 ? 'service' : 'services'}`,
+	affectedOngoing: 'Ongoing',
 	timeline: 'Timeline',
 	detected: 'Detected',
 	resolved: 'Resolved',
