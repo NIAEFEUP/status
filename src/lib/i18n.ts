@@ -94,7 +94,6 @@ export interface Strings {
 	closePanel: string;
 
 	footerTagline: string;
-	footerProduct: string;
 	footerConnect: string;
 	footerStatus: string;
 	apiLink: string;
@@ -250,7 +249,6 @@ const pt: Strings = {
 	closePanel: 'Fechar painel',
 
 	footerTagline: 'Estado dos serviços da NIFEUP, atualizado automaticamente.',
-	footerProduct: 'NIFEUP',
 	footerConnect: 'Conectar',
 	footerStatus: 'Estado',
 	apiLink: 'API de estado',
@@ -406,7 +404,6 @@ const en: Strings = {
 	closePanel: 'Close panel',
 
 	footerTagline: 'Live status for NIFEUP services, updated automatically.',
-	footerProduct: 'NIFEUP',
 	footerConnect: 'Connect',
 	footerStatus: 'Status',
 	apiLink: 'Status API',

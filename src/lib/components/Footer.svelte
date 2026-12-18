@@ -44,37 +44,20 @@
 		<div class="flex gap-16 max-[640px]:gap-8">
 			<nav
 				class="flex min-w-24 flex-col items-start gap-3 whitespace-nowrap"
-				aria-labelledby="footer-product"
+				aria-labelledby="footer-connect"
 			>
-				<h2 id="footer-product" class="mb-3 text-[13px] leading-6 font-[530] text-text">
-					{t.footerProduct}
+				<h2 id="footer-connect" class="mb-3 text-[13px] leading-6 font-[530] text-text">
+					{t.footerConnect}
 				</h2>
-				{#each site.nav as item (item.href)}
+				{#each socials as [key, href] (key)}
 					<a
 						class="rounded-sm transition-colors hover:text-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus motion-reduce:transition-none"
-						href={item.href}>{item.label}</a
+						{href}
+						target="_blank"
+						rel="noreferrer">{socialLabels[key]}</a
 					>
 				{/each}
 			</nav>
-
-			{#if socials.length > 0}
-				<nav
-					class="flex min-w-24 flex-col items-start gap-3 whitespace-nowrap"
-					aria-labelledby="footer-connect"
-				>
-					<h2 id="footer-connect" class="mb-3 text-[13px] leading-6 font-[530] text-text">
-						{t.footerConnect}
-					</h2>
-					{#each socials as [key, href] (key)}
-						<a
-							class="rounded-sm transition-colors hover:text-text focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus motion-reduce:transition-none"
-							{href}
-							target="_blank"
-							rel="noreferrer">{socialLabels[key]}</a
-						>
-					{/each}
-				</nav>
-			{/if}
 
 			<nav
 				class="flex min-w-24 flex-col items-start gap-3 whitespace-nowrap"
