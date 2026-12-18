@@ -27,7 +27,7 @@
 
 {#if announcement || ongoing.length > 0}
 	<section
-		class="-mx-[22px] -mt-10 mb-[72px] flex flex-col gap-3 max-[640px]:mx-0 max-[640px]:-mt-6 max-[640px]:mb-14"
+		class="-mt-10 mb-[72px] flex flex-col gap-3 max-[640px]:-mt-6 max-[640px]:mb-14"
 		aria-label={t.noticesAria}
 	>
 		{#if announcement}

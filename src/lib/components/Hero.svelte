@@ -16,7 +16,7 @@
 	aria-labelledby="headline"
 >
 	<div
-		class="ml-0 flex flex-col gap-2.5 max-[640px]:ml-[22px]"
+		class="flex flex-col gap-2.5"
 		aria-live="polite"
 		aria-busy={phase === 'loading'}
 	>
